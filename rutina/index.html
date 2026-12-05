@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3e5wDaW8L4yphvbvDTpgzKW3jpQ1xnmbWfUA9Kul9C4=' 'sha256-tGbgVQ9/cJgs3a5dscCBybAsW8smRaxs0BD2aYcO+J4=' 'sha256-dBGRw/+W/hj31lfboVMXTEyQD+56i+SCKZtBAR21ZNU=' 'sha256-3VO3bKr0Y0QAKofqzQbzAKQYJuGjqDvCWAi12pEj0YI=' 'sha256-cZ3dREikCvbtDSe27rXEdQLavxnEz0+V8dT493solds=' 'sha256-Fi2pRCdSc2ihN32gbYJhDnUWFtsvYlvmIGjkmx8iT0Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3e5wDaW8L4yphvbvDTpgzKW3jpQ1xnmbWfUA9Kul9C4=' 'sha256-tGbgVQ9/cJgs3a5dscCBybAsW8smRaxs0BD2aYcO+J4=' 'sha256-dBGRw/+W/hj31lfboVMXTEyQD+56i+SCKZtBAR21ZNU=' 'sha256-VgiiWK2A1p3giMt1qBxcndlBvbVtXaty0MzqZBEt6gU=' 'sha256-cZ3dREikCvbtDSe27rXEdQLavxnEz0+V8dT493solds=' 'sha256-Fi2pRCdSc2ihN32gbYJhDnUWFtsvYlvmIGjkmx8iT0Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -5755,12 +5755,13 @@ def('neutro',()=>{const P=dePie({a:[14,90,12,0],fy:14,f:[0,D.tob,12]});return{A:
 function press(q){const ang=q.banco||0,B0=supino(ang),S=hombro(B0),alto=q.alto||62.6,ab=q.abre===undefined?45:q.abre,
   Fb=pitch(F0,ang-90),el=add(S,dir(Fb,[-7,-D.brazo*cos(ab)*.92,D.brazo*sin(ab)*.92])),zA=q.z||el[2]-S[2]+D.homW,zB=q.eq==='db'?(q.junta?6.5:D.homW+2):zA;
  let hA=[el[0]+(q.adel||0),el[1]+FA*.96,q.junta?7:zA],hB=[S[0],S[1]+alto,zB];if(q.eq==='sm'){const x=(hA[0]+hB[0])/2;hA[0]=hB[0]=x}
- const pole=[-.2,-1,.35+ab/90];
+ const pole=[q.polo===undefined?-.2:q.polo,-1,.35+ab/90]; /* polo del codo: + hacia los pies (codos más pegados al tronco) */
  return{A:X(B0,{h:hA,e:pole,sh:[-1,-1.5]}),B:X(B0,{h:hB,e:pole,sh:[0,1]}),cam:[q.cam||28,10],tr:'G',ang:['codo'],
   eq:J=>[...banco(B0.p,ang),...(q.eq==='db'?mancs(J,q.junta?'sag':'lat'):barra(J,{largo:q.eq==='sm'?190:200})),
    ...(q.eq==='sm'?[tubo([hA[0],0,-88],[hA[0],215,-88],2.2,'marco'),tubo([hA[0],0,88],[hA[0],215,88],2.2,'marco'),tubo([hA[0],215,-88],[hA[0],215,88],2.2,'marco')]:[])]}}
-def('pinc_db',press,{banco:30,eq:'db'});def('pinc_bb',press,{banco:30,eq:'bb',abre:55});def('pinc_sm',press,{banco:30,eq:'sm',abre:55});
-def('pplano_db',press,{banco:0,eq:'db',abre:55});def('pplano_sm',press,{banco:0,eq:'sm',abre:60});
+/* polo: codos a ≈50–60° del tronco abajo (más abiertos cargan el hombro) */
+def('pinc_db',press,{banco:30,eq:'db',polo:.4});def('pinc_bb',press,{banco:30,eq:'bb',abre:55,polo:.4});def('pinc_sm',press,{banco:30,eq:'sm',abre:55,polo:.4});
+def('pplano_db',press,{banco:0,eq:'db',abre:55,polo:.6});def('pplano_sm',press,{banco:0,eq:'sm',abre:60,polo:.8});
 def('press_cerrado',press,{banco:0,eq:'bb',abre:22,z:13});def('press_cerrado_sm',press,{banco:0,eq:'sm',abre:22,z:13});def('press_cerrado_db',press,{banco:0,eq:'db',abre:18,junta:1});
 
 /* Press en máquina sentado: a/b = manos respecto al hombro (abajo/arriba), piv = eje de la palanca */
@@ -5778,7 +5779,7 @@ function pressMaq(q){const B0=sentado({resp:q.resp}),S=hombro(B0),pole=q.es||[-.
    /* Cada brazo de la palanca va por fuera del hombro y se une al extremo exterior del agarre */
    for(let i=0;i<2;i++){const s=i?-1:1,g=J.G[i],fin=q.eje==='sag'?mad(g,[0,0,1],5*s):mad(g,[0,0,1],7.5*s),hub=[piv[0],piv[1],fin[2]+4*s];
     out.push(cil(mad(hub,[0,0,1],-2.5),mad(hub,[0,0,1],2.5),3.4,'marco'),tubo(hub,fin,2,'marco'),tubo(fin,mad(g,[0,0,1],4*s),1.6,'marco'),...asa(J,i,q.eje||'lat'))}return out}}}
-def('pplano_mq',pressMaq,{resp:82,a:[5,-9,7],b:[55,-7,2],piv:[-26,30,0]});
+def('pplano_mq',pressMaq,{resp:82,a:[20,-8,10],b:[55,-7,2],piv:[-26,30,0]});
 def('pinc_mq',pressMaq,{resp:66,a:[9,-4,7],b:[42,43,1],piv:[-30,30,0],es:[-.4,-.8,.6]});
 def('press_mil_mq',pressMaq,{resp:86,a:[9,3,9],b:[5,61,3],piv:[-28,20,0],es:[.25,-1,.85],cam:38});
 
@@ -5821,13 +5822,14 @@ def('martillo_cuerda',curl,{a0:[10,25,8,0],a1:[14,20,132,0],eq:J=>{const n=hacia
 def('curl_inc',curl,{base:supino(58,{f:[38,D.tob,17]}),a0:[30,160,8,0],a1:[30,160,124,0],cam:30,eq:J=>[...banco([0,58,0],58),...mancs(J,'lat',4.4)]});
 def('curl_bay',curl,{base:dePie({pt:8,f:[14,D.tob,10],L:{f:[-20,D.tob,10]}}),uni:1,a0:[28,180,10,0],a1:[22,180,138,0],eq:J=>[...torre(-78,22,90,12),cable([[-78,12,22],J.G[0]]),...asa(J,0,'lat')]});
 /* Banco Scott: el brazo descansa en el pupitre */
-function scott(q){const base=sentado({resp:104,alto:50,pieX:30}),A=X(base,{a:[52,5,q.estira||16,0],lu:4}),B=X(base,{a:[52,5,116,0],lu:4});
+function scott(q){const base=sentado({resp:104,alto:50,pieX:30}),A=X(base,{a:[68,5,q.estira||16,0],lu:4}),B=X(base,{a:[68,5,116,0],lu:4}); /* brazo ≈45° bajo la horizontal, apoyado en el pupitre */
  if(q.uni){A.L={a:[10,70,60,0]};B.L=A.L}
- return{A,B,cam:[q.cam||30,8],tr:'G',ang:['codo'],eq:J=>{const E=mid(J.E[0],J.E[1]),S=mid(J.S[0],J.S[1]),c=mid(E,S),Fp2=pitch(F0,-38),out=[caja(loc(Fp2,c,[2,-9,3]),[13,3,q.uni?9:20],'pad',Fp2),tubo(loc(Fp2,c,[8,-12,0]),[c[0]+10,0,0],2.6,'marco'),caja([c[0]+10,1.5,0],[14,1.5,18],'marco'),...banco(base.p,90,{resp:false,asL:14,asX:-8})];
+ return{A,B,cam:[q.cam||30,8],tr:'G',ang:['codo'],eq:J=>{const E=mid(J.E[0],J.E[1]),S=mid(J.S[0],J.S[1]),c=mid(E,S),Fp2=pitch(F0,38) /* pupitre: alto junto al pecho y bajando hacia los codos */,/* Pupitre bajo los brazos; termina antes del codo para que el antebrazo suba libre */
+   out=[caja(loc(Fp2,c,[3,-7.8,0]),[9.5,3,q.uni?9:20],'pad',Fp2),tubo(loc(Fp2,c,[2,-11,0]),[c[0]+6,0,0],2.6,'marco'),caja([c[0]+10,1.5,0],[14,1.5,18],'marco'),...banco(base.p,90,{resp:false,asL:14,asX:-8})];
    return out.concat(q.eq?q.eq(J):ez(J))}}}
 def('curl_scott',scott,{});def('curl_scott_mq',scott,{eq:J=>[tubo(J.G[1],J.G[0],1.4,'metal'),tubo(mid(J.G[0],J.G[1]),mid(J.E[0],J.E[1]),2,'marco'),caja([mid(J.E[0],J.E[1])[0]+26,40,0],[6,38,11],'disco',F0,{z:-10})]});
 def('curl_scott_cb',scott,{eq:J=>[...torre(92,0,60,10),cable([[92,10,0],mid(J.G[0],J.G[1])]),...barra(J,{largo:50,disco:0})]});
-def('curl_conc',()=>{const base=sentado({resp:128,alto:44,pies:24,mas:{lu:10,th:8,nk:-14}}),aL=[30,20,75,-30];
+def('curl_conc',()=>{const base=sentado({resp:138,alto:44,pies:24,mas:{lu:4,th:4,nk:-14}}) /* se inclina desde la cadera, con la espalda recta */,aL=[30,20,75,-30];
  return{A:X(base,{a:[64,-8,12,-10],L:{a:aL}}),B:X(base,{a:[64,-8,116,-10],L:{a:aL}}),cam:[55,10],tr:'G',ang:['codo'],eq:J=>[...plano(base.p),...manc(J,0,'lat')]}});
 /* Curl de muñeca: antebrazos apoyados, solo se mueve la mano */
 function muneca(q){const base=sentado({resp:122,alto:44,pies:13,mas:{lu:8,th:6,nk:-16}}),K=resolver(base).K[0],a={h:[K[0]+11,K[1]+1,K[2]-1],e:[-.2,-1,.25]};/* antebrazo sobre el muslo, la muñeca justo pasada la rodilla */
@@ -5856,7 +5858,7 @@ function jalon(q){const B0=sentado({resp:92,alto:48}),S=hombro(B0),z=q.z||37,uni
  const A=X(B0,{pt:-3,h:[10,S[1]+61,uni?16:z],e:pole,sh:[5,0]}),B=X(B0,{pt:q.atras===undefined?-13:-q.atras,h:[q.xB||12,S[1]+(q.yB||3),uni?20:z*(q.cierre||.92)],e:pole,sh:[-2,-2],lu:-4});
  if(uni){A.L={a:[10,60,70,0]};B.L=A.L}
  return{A,B,cam:[q.cam||35,8],tr:'G',ang:['codo'],
-  eq:J=>{const m=uni?J.G[0]:mid(J.G[0],J.G[1]),out=[...torre(-34,0,238,232),tubo([-34,236,0],[14,236,0],2.6,'marco'),cil([12,232,-1.3],[12,232,1.3],4.2,'metal',{eje:.3}),cable([[12,232,0],m])];
+  eq:J=>{const m=uni?J.G[0]:mid(J.G[0],J.G[1]),out=[...torre(-44,0,238,232),tubo([-44,236,0],[14,236,0],2.6,'marco'),cil([12,232,-1.3],[12,232,1.3],4.2,'metal',{eje:.3}),cable([[12,232,0],m])];
    if(!rod)out.push(...banco(B0.p,90,{resp:false}),caja([24,B0.p[1]+13,0],[9,3.5,17],'pad',F0),tubo([24,B0.p[1]+10,0],[30,0,0],2.2,'marco'));else out.push(...colchoneta(-60,30));
    out.push(...(uni?asa(J,0,'lat'):q.neutro?[tubo(J.G[1],J.G[0],1.3,'metal'),...asa(J,0,'sag'),...asa(J,1,'sag')]:barra(J,{largo:q.largo||122,disco:0})));return out}}}
 def('jalon_ancho',jalon,{});def('jalon_neutro',jalon,{z:13,neutro:1,e:[-.1,-1,.25],cierre:1,xB:14});def('jalon_sup',jalon,{z:17,largo:70,e:[.1,-1,.15],cierre:1,xB:14});
@@ -5959,10 +5961,11 @@ def('hack',()=>{const g=62,r=[-cos(g),sin(g)],o=[18,20],pel=d=>[o[0]+r[0]*d,o[1]
    for(let i=0;i<2;i++)out.push(tubo(J.G[i],loc(Fb,J.S[i],[-2,9,0]),1.8,'marco'),...asa(J,i,'sag'));return out}}});
 /* Bisagra de cadera: peso muerto rumano, piernas rígidas y buenos días */
 function bisagra(q){const pies={f:[0,D.tob,q.z||11],k:[1,0,.1],fy:10},man=q.man||(P=>plomo(P,62,q.zm||21,q.adel===undefined?4:q.adel));
- let A=X({p:[q.xA||-23,q.yA||88,0],pt:q.ptA||68,lu:q.luA||-3,th:-3,nk:-30},pies),B=X(dePie({}),pies);A=X(A,man(A));B=X(B,man(B));
+ /* Abajo la carga queda sobre el medio del pie (equilibrio) con la cadera atrás y la rodilla a ≈25–30°; rígidas: rodilla casi recta */
+ let A=X({p:[q.xA||-36,q.yA||75,0],pt:q.ptA||68,lu:q.luA||-3,th:-3,nk:-30},pies),B=X(dePie({}),pies);A=X(A,man(A));B=X(B,man(B));
  return{A,B,cam:[q.cam||28,8],tr:q.tr||'G',ang:['cadera','rodilla'],post:P=>Object.assign(P,man(P)),eq:J=>q.eq?q.eq(J):barra(J,{})}}
-def('pmr_bb',bisagra,{});def('pmr_db',bisagra,{eq:J=>mancs(J,'sag'),zm:24,adel:5});
-def('pm_rigidas',bisagra,{xA:-15,yA:89,ptA:82});
+def('pmr_bb',bisagra,{adel:8}); /* la barra baja rozando los muslos por delante, no a través */def('pmr_db',bisagra,{eq:J=>mancs(J,'sag'),zm:24,adel:5});
+def('pm_rigidas',bisagra,{xA:-35,yA:87,ptA:78});
 def('buenos_dias',bisagra,{man:enEspalda,ptA:62,tr:'Hd',eq:J=>barra(J,{disco:17})});
 /* Extensión y curl de pierna en máquina */
 function maqPierna(q){const curlF=q.curl,B0={p:[0,59,0],pt:curlF?-18:-14,a:[14,70,48,0]},l0=[86,0,curlF?8:96,0],l1=[86,0,curlF?102:6,0];
@@ -6009,7 +6012,7 @@ def('sol_db',gemelo,{sent:1,mas:{hs:[30,-27,0],es:[-.3,-1,.6]},eq:J=>mancs(J,'la
 /* Hiperextensiones a 45° */
 def('hiper',()=>{const H=[0,82,0],g=45,tob=[H[0]-84*cos(g),H[1]-84*sin(g),10],base={p:H,f:tob,k:[.6,-.6,.05],ft:35,fy:4,a:[70,20,150,-60]};
  return{A:X(base,{pt:118,lu:8,th:6,nk:-10}),B:X(base,{pt:g,lu:-2,nk:-12}),cam:[28,10],tr:'Hd',ang:['cadera'],
-  eq:J=>{const Fb=pitch(F0,g);return[caja(loc(Fb,H,[14.6,-8,0]),[3,11,17],'pad',Fb),tubo(loc(Fb,H,[16,-8,0]),[26,0,0],2.8,'marco'),cil(add(tob,[-2.5,9.5,-17]),add(tob,[-2.5,9.5,17]),4.4,'pad'),tubo(add(tob,[-2.5,9.5,-22]),[tob[0]+8,0,-22],2.6,'marco'),tubo(add(tob,[-2.5,9.5,22]),[tob[0]+8,0,22],2.6,'marco'),tubo([-70,1.5,0],[44,1.5,0],2.4,'marco',{z:-30}),caja(add(tob,[-9,-10,0]),[9,1.5,16],'marco',pitch(F0,-45))]}}});
+  eq:J=>{const Fb=pitch(F0,g);return[caja(loc(Fb,H,[17,-8,0]),[3,11,17],'pad',Fb),tubo(loc(Fb,H,[16,-8,0]),[26,0,0],2.8,'marco'),cil(add(tob,[-2.5,9.5,-17]),add(tob,[-2.5,9.5,17]),4.4,'pad'),tubo(add(tob,[-2.5,9.5,-22]),[tob[0]+8,0,-22],2.6,'marco'),tubo(add(tob,[-2.5,9.5,22]),[tob[0]+8,0,22],2.6,'marco'),tubo([-70,1.5,0],[44,1.5,0],2.4,'marco',{z:-30}),caja(add(tob,[-9,-10,0]),[9,1.5,16],'marco',pitch(F0,-45))]}}});
 def('superman',()=>({A:{p:[0,11,0],pt:88,l:[-2,0,4,0],ft:60,a:[172,25,10,0],nk:-22},B:{p:[0,11,0],pt:80,lu:-14,th:-12,l:[-22,0,6,0],ft:60,a:[200,30,12,0],nk:-34},cam:[22,12],tr:'G',eq:()=>colchoneta(-110,110)}));
 
 /* ══ ABDOMEN Y CORE ══ */
@@ -6087,11 +6090,11 @@ pinc_db:[{par:{banco:56},foco:'S'},{dB:{h:[0,2,-15]},foco:'G',cam:70},{dA:{p:[3,
 ap_db:[{dA:{a:[0,-28,62,0]},foco:'E',cam:70},{dA:{a:[0,24,0,0]},foco:'S',cam:70},{dB:{a:[0,-7,-8,0]},foco:'G',cam:70}],
 pplano_mq:[{d:{hs:[0,13,0]},foco:'G'},{dB:{hs:[8,0,0]},foco:'E'},{d:{sh:[6,2]},foco:'S'}],
 cruce_ba:[{fig:'cruce_alta',foco:'G'},{dA:{a:[0,0,50,0]},dB:{a:[0,0,52,0]},foco:'E'},{o:{pt:-16,lu:-6},modo:'rapido',foco:'L'}],
-curl_inc:[{dB:{a:[-27,0,0,0]},foco:'S'},{rg:[.38,1],foco:'E'},{o:{pt:14,lu:8},foco:'T'}],
+curl_inc:[{dB:{a:[-27,-26,0,0]},foco:'S'},{rg:[.38,1],foco:'E'},{o:{pt:14,lu:8},foco:'T'}],
 curl_scott:[{dB:{a:[16,0,0,0],p:[0,5,0]},foco:'E'},{modo:'golpe',dA:{a:[0,0,-14,0]},foco:'E'},{dB:{a:[0,0,20,0]},foco:'G'}],
 rueda:[{dA:{lu:-26,p:[0,-7,0]},foco:'L'},{dA:{p:[-26,10,0],pt:-20,lu:-8},foco:'S'},{dA:{h:[18,0,0],p:[6,-9,0],lu:-16},modo:'golpe',foco:'P'}],
 gem_pie:[{rg:[.3,.7],foco:'A'},{modo:'rebote',foco:'A'},{d:{p:[-7,-9,0]},foco:'K'}],
-domin_asist:[{rg:[.32,1],foco:'E'},{o:{l:[26,0,-34,0],pt:10},modo:'sin',foco:'K'},{dA:{sh:[6,0]},dB:{sh:[6,0]},foco:'S'}],
+domin_asist:[{rg:[.32,1],foco:'E'},{o:{l:[20,0,0,0],pt:10},modo:'sin',foco:'K'},{dA:{sh:[6,0]},dB:{sh:[6,0]},foco:'S'}],
 jalon_1m:[{dB:{tw:-24,sl:8},foco:'T',cam:70},{dB:{h:[10,15,-9]},foco:'G'},{rg:[.32,1],foco:'S'}],
 remo_pecho:[{dB:{pt:-17,lu:-8},foco:'T'},{dB:{sh:[0,5.5]},foco:'S'},{rg:[.32,1],foco:'S'}],
 pull_cb:[{dA:{a:[0,0,55,0]},dB:{a:[0,0,72,0]},foco:'E'},{dA:{pt:-14},dB:{pt:22},foco:'L'},{modo:'rapido',o:{pt:14},rg:[.2,.85],foco:'P'}],
@@ -6102,15 +6105,15 @@ pushdown_v:[{dA:{a:[30,0,-22,0]},foco:'E'},{dB:{pt:22,lu:10},foco:'T'},{rg:[0,.6
 prensa:[{dA:{lu:26,pt:-10},foco:'P'},{dB:{f:[3.6,3.6,0]},foco:'K'},{rg:[.66,1],foco:'K'}],
 hack:[{dA:{ft:28,f:[-2,5,0]},foco:'A'},{dA:{k:[0,0,-.8]},foco:'K',cam:80},{dA:{p:[4.7,-8.8,0],lu:24},foco:'P'}],
 pmr_bb:[{dA:{lu:26,th:20,nk:10},foco:'L'},{dA:{p:[5,-24,0],pt:-24},foco:'K'},{par:{adel:24},foco:'G'}],
-ext_cuad:[{d:{p:[-9,0,0]},foco:'K'},{o:{pt:-14,p:[0,5,0]},modo:'rapido',foco:'P'},{modo:'golpe',foco:'A'}],
+ext_cuad:[{d:{p:[-7,0,0]},foco:'K'},{o:{pt:-14,p:[5,5,0]},modo:'rapido',foco:'P'},{modo:'golpe',foco:'A'}],
 curl_fem_sent:[{dB:{p:[3,8,0],pt:8},foco:'P'},{rg:[.25,.7],foco:'K'},{modo:'golpe',foco:'A'}],
 aductores:[{modo:'rebote',foco:'K'},{dA:{l:[0,17,0,0]},foco:'H'},{modo:'golpe',rg:[0,.8],foco:'K'}],
-abductores:[{dB:{pt:-17,lu:-8},foco:'L',cam:35},{rg:[0,.5],foco:'K'},{modo:'golpe',foco:'K'}],
+abductores:[{dB:{pt:-17,lu:-8,p:[12,0,0]},foco:'L',cam:35},{rg:[0,.5],foco:'K'},{modo:'golpe',foco:'K'}],
 talon_sent:[{rg:[.3,.7],foco:'A'},{modo:'rebote',foco:'A'},{modo:'rapido',rg:[.2,.75],foco:'A'}],
 hiper:[{dB:{pt:-24,lu:-16},foco:'L'},{dA:{lu:26,th:22},foco:'L'},{modo:'rapido',dB:{pt:-10},foco:'L'}],
 plancha_lat:[{d:{p:[0,-10,0],sl:-20},foco:'P'},{d:{tw:30},foco:'T'},{foco:'T'}],
 pallof:[{dB:{tw:-24},foco:'T',cam:30},{foco:'T'},{dB:{sl:-10,tw:-14,p:[0,0,-8]},foco:'P'}],
-press_mil_mq:[{d:{lu:-20,pt:-10},foco:'L'},{rg:[.5,1],foco:'E'},{dB:{hs:[0,5,0]},foco:'E'}],
+press_mil_mq:[{d:{lu:-20,pt:-10,p:[14,0,0]},foco:'L'},{rg:[.5,1],foco:'E'},{dB:{hs:[0,5,0]},foco:'E'}],
 lat_db:[{rg:[0,.6],o:{pt:-10},d:{sh:[4,0]},foco:'G'},{o:{pt:-14,p:[5,0,0]},modo:'rapido',foco:'P',cam:25},{dB:{a:[28,0,0,0],sh:[5,0]},foco:'S'}],
 lat_cb1:[{o:{sl:12,pt:-6},modo:'rapido',foco:'P'},{dB:{sh:[7,0]},foco:'S'},{dA:{a:[-12,0,0,0]},modo:'golpe',foco:'G'}],
 revdeck:[{dB:{a:[0,0,50,0]},foco:'E'},{dB:{sh:[2,-5],a:[0,14,0,0]},foco:'T'},{dB:{a:[0,27,0,0]},foco:'S'}],
@@ -6120,10 +6123,10 @@ curl_cb:[{dB:{a:[27,0,0,0]},foco:'E'},{o:{pt:-14},dB:{pt:-8},foco:'L'},{modo:'go
 martillo:[{o:{pt:-16},modo:'sin',foco:'L'},{par:{eje:'lat'},foco:'W'},{dB:{sh:[6,0]},foco:'S'}],
 curl_inv:[{o:{pt:-16},foco:'L'},{d:{wf:-32},foco:'W'},{rg:[0,.6],o:{pt:-12},foco:'G'}],
 curl_muneca:[{dB:{a:[10,0,24,0]},foco:'E'},{rg:[.3,.7],modo:'rapido',foco:'W'},{rg:[.4,.8],foco:'W'}],
-ext_cabeza_db:[{d:{a:[-20,80,0,0]},foco:'E',cam:75},{d:{lu:-20,pt:-8},foco:'L'},{rg:[.45,1],foco:'E'}],
-jalon_neutro:[{dB:{pt:-26},foco:'L'},{dB:{sh:[5,2],h:[6,9,0]},foco:'E'},{d:{sh:[6,0]},foco:'S'}],
+ext_cabeza_db:[{d:{a:[-20,80,0,0]},foco:'E',cam:75},{d:{lu:-20,pt:-8,p:[14,0,0]},foco:'L'},{rg:[.45,1],foco:'E'}],
+jalon_neutro:[{dB:{pt:-18},foco:'L'},{dB:{sh:[5,2],h:[6,9,0]},foco:'E'},{d:{sh:[6,0]},foco:'S'}],
 remo_db:[{dB:{tw:-30},foco:'T',cam:75},{dB:{h:[17,2,0]},foco:'G'},{d:{lu:24,th:18},foco:'L'}],
-pinc_mq:[{d:{hs:[0,-12,0]},foco:'G'},{rg:[.4,.85],foco:'E'},{d:{sh:[6,2]},foco:'S'}],
+pinc_mq:[{d:{hs:[7,-8,0]},foco:'G'},{rg:[.4,.85],foco:'E'},{d:{sh:[6,2]},foco:'S'}],
 pecdeck:[{dA:{a:[0,0,46,0]},foco:'E',cam:70},{rg:[.42,1],foco:'S',cam:70},{dB:{pt:16,lu:8},foco:'T'}],
 lat_sent:[{dB:{sh:[7,0]},foco:'S'},{dB:{a:[0,0,0,-45]},foco:'W'},{modo:'golpe',foco:'G'}],
 colgado:[{o:{pt:14},dA:{pt:10,l:[-14,0,0,0]},foco:'P'},{dB:{pt:30,lu:-36,th:-10},foco:'P'},{modo:'golpe',foco:'A'}],
